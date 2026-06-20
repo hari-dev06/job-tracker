@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const protectedPaths = ["/", "/applications"];
 const authPath = "/login";
 
 export async function proxy(request: NextRequest) {
@@ -9,7 +8,7 @@ export async function proxy(request: NextRequest) {
   const session = request.cookies.get("session")?.value;
   const isAuthed = session ? true : false;
 
-  if (!isAuthed && protectedPaths.some((p) => pathname.startsWith(p))) {
+  if (!isAuthed && (pathname === "/" || pathname.startsWith("/applications"))) {
     const loginUrl = new URL(authPath, request.url);
     loginUrl.searchParams.set("redirect", pathname);
     return NextResponse.redirect(loginUrl);
