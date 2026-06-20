@@ -30,6 +30,10 @@ export default function SankeyChart({ applications }: { applications: App[] }) {
   useEffect(() => {
     if (!svgRef.current || applications.length === 0) return;
 
+    const dark = document.documentElement.classList.contains("dark");
+    const linkColor = dark ? "#4b5563" : "#d1d5db";
+    const textColor = dark ? "#d1d5db" : "#374151";
+
     const width = svgRef.current.clientWidth;
     const height = 400;
 
@@ -76,7 +80,7 @@ export default function SankeyChart({ applications }: { applications: App[] }) {
       .join("path")
       .attr("d", sankeyLinkHorizontal() as any)
       .attr("fill", "none")
-      .attr("stroke", "#d1d5db")
+      .attr("stroke", linkColor)
       .attr("stroke-opacity", 0.5)
       .attr("stroke-width", (d: any) => Math.max(1, d.width!));
 
@@ -104,22 +108,22 @@ export default function SankeyChart({ applications }: { applications: App[] }) {
       .attr("dy", "0.35em")
       .attr("text-anchor", (d: any) => (d.x0! < width / 2 ? "start" : "end"))
       .attr("font-size", "12px")
-      .attr("fill", "#374151")
+      .attr("fill", textColor)
       .text((d: any) => `${d.name} (${(d as any).value || 0})`);
 
   }, [applications]);
 
   if (applications.length === 0) {
     return (
-      <div className="rounded-lg border p-8 text-center text-gray-400">
+      <div className="rounded-lg border p-8 text-center text-gray-400 dark:border-gray-700 dark:text-gray-500">
         Add applications to see your Sankey diagram
       </div>
     );
   }
 
   return (
-    <div className="rounded-lg border p-4">
-      <h2 className="mb-4 text-lg font-semibold">Pipeline Flow</h2>
+    <div className="rounded-lg border dark:border-gray-700 dark:bg-gray-900 p-4">
+      <h2 className="mb-4 text-lg font-semibold dark:text-white">Pipeline Flow</h2>
       <svg ref={svgRef} width="100%" height="400" className="overflow-visible" />
     </div>
   );

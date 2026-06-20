@@ -31,9 +31,9 @@ export default async function DashboardPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Dashboard</h1>
+        <h1 className="text-2xl font-bold dark:text-white">Dashboard</h1>
         <div className="flex gap-3">
-          <Link href="/applications" className="text-sm text-blue-600 hover:underline">All applications</Link>
+          <Link href="/applications" className="text-sm text-blue-600 hover:underline dark:text-blue-400">All applications</Link>
           <Link href="/applications/new" className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">+ New</Link>
         </div>
       </div>
@@ -42,19 +42,19 @@ export default async function DashboardPage() {
       <SankeyChart applications={applications} />
 
       <div className="mt-8">
-        <h2 className="mb-4 text-lg font-semibold">Recent Applications</h2>
+        <h2 className="mb-4 text-lg font-semibold dark:text-white">Recent Applications</h2>
         <div className="space-y-2">
           {applications.slice(0, 5).map((app) => (
             <Link
               key={app.id}
               href={`/applications/${app.id}`}
-              className="flex items-center justify-between rounded-lg border p-3 hover:bg-gray-50"
+              className="flex items-center justify-between rounded-lg border p-3 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
             >
               <div>
-                <p className="font-medium">{app.company}</p>
-                <p className="text-sm text-gray-500">{app.role}</p>
+                <p className="font-medium dark:text-white">{app.company}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">{app.role}</p>
               </div>
-              <span className="text-sm text-gray-400">{new Date(app.created_at).toLocaleDateString()}</span>
+              <span className="text-sm text-gray-400 dark:text-gray-500">{new Date(app.created_at).toLocaleDateString()}</span>
             </Link>
           ))}
         </div>
