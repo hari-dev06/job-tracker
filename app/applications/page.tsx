@@ -1,6 +1,8 @@
 import { getDb, initDb } from "@/lib/db";
 import ApplicationTable from "@/components/application-table";
 
+export const dynamic = "force-dynamic";
+
 export default async function ApplicationsPage() {
   await initDb();
   const db = getDb();

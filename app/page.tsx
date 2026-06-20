@@ -3,6 +3,8 @@ import StatsCards from "@/components/stats-cards";
 import SankeyChart from "@/components/sankey-chart";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 export default async function DashboardPage() {
   await initDb();
   const db = getDb();
